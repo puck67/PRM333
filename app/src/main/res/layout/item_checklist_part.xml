@@ -1,0 +1,241 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.cardview.widget.CardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="8dp"
+    app:cardCornerRadius="12dp"
+    app:cardElevation="2dp"
+    app:cardUseCompatPadding="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="12dp">
+
+        <!-- Part Name with Status Badge -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
+            
+            <TextView
+                android:id="@+id/tvPartName"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Pin lithium-ion"
+                android:textSize="15sp"
+                android:textStyle="bold"
+                android:textColor="#0B0F1A" />
+            
+            <!-- Status Badge -->
+            <TextView
+                android:id="@+id/tvPartStatus"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="ĐẠT"
+                android:textSize="11sp"
+                android:textStyle="bold"
+                android:textColor="#FFFFFF"
+                android:background="@drawable/bg_badge_success"
+                android:layout_marginStart="8dp"
+                android:visibility="gone" />
+                
+        </LinearLayout>
+
+        <!-- Part Info -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginTop="4dp">
+
+            <TextView
+                android:id="@+id/tvPartNumber"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="BP001"
+                android:textSize="13sp"
+                android:textColor="#6B7280" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text=" • "
+                android:textSize="13sp"
+                android:textColor="#6B7280" />
+
+            <TextView
+                android:id="@+id/tvPartBrand"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Samsung"
+                android:textSize="13sp"
+                android:textColor="#6B7280" />
+        </LinearLayout>
+
+        <!-- Price (optional) -->
+        <TextView
+            android:id="@+id/tvPartPrice"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Giá: 5,000,000 VNĐ"
+            android:textSize="13sp"
+            android:textColor="#FF4D4F"
+            android:layout_marginTop="4dp"
+            android:visibility="gone" />
+
+        <!-- Camera Buttons -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginTop="8dp"
+            android:gravity="start">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnPhotoBefore"
+                android:layout_width="wrap_content"
+                android:layout_height="36dp"
+                android:text="Chụp trước"
+                android:textSize="12sp"
+                android:paddingStart="12dp"
+                android:paddingEnd="12dp"
+                android:layout_marginEnd="8dp"
+                app:icon="@android:drawable/ic_menu_camera"
+                app:iconSize="16dp"
+                app:iconGravity="start"
+                app:cornerRadius="18dp"
+                app:strokeWidth="1dp"
+                app:strokeColor="#6B7280"
+                android:textColor="#6B7280"
+                style="@style/Widget.MaterialComponents.Button.OutlinedButton" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnPhotoAfter"
+                android:layout_width="wrap_content"
+                android:layout_height="36dp"
+                android:text="Chụp sau"
+                android:textSize="12sp"
+                android:paddingStart="12dp"
+                android:paddingEnd="12dp"
+                app:icon="@android:drawable/ic_menu_camera"
+                app:iconSize="16dp"
+                app:iconGravity="start"
+                app:cornerRadius="18dp"
+                app:strokeWidth="1dp"
+                app:strokeColor="#6B7280"
+                android:textColor="#6B7280"
+                style="@style/Widget.MaterialComponents.Button.OutlinedButton" />
+
+        </LinearLayout>
+
+        <!-- Photo Thumbnails -->
+        <LinearLayout
+            android:id="@+id/layoutPhotoThumbnails"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginTop="8dp"
+            android:visibility="gone">
+
+            <!-- Before Photo -->
+            <LinearLayout
+                android:id="@+id/layoutBeforePhoto"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical"
+                android:layout_marginEnd="4dp"
+                android:visibility="gone">
+                
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Trước"
+                    android:textSize="11sp"
+                    android:textColor="#6B7280"
+                    android:layout_marginBottom="4dp" />
+                
+                <ImageView
+                    android:id="@+id/imgBeforePhoto"
+                    android:layout_width="match_parent"
+                    android:layout_height="80dp"
+                    android:scaleType="centerCrop"
+                    android:background="#F3F4F6"
+                    android:contentDescription="Ảnh trước khi sửa" />
+            </LinearLayout>
+
+            <!-- After Photo -->
+            <LinearLayout
+                android:id="@+id/layoutAfterPhoto"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical"
+                android:layout_marginStart="4dp"
+                android:visibility="gone">
+                
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Sau"
+                    android:textSize="11sp"
+                    android:textColor="#6B7280"
+                    android:layout_marginBottom="4dp" />
+                
+                <ImageView
+                    android:id="@+id/imgAfterPhoto"
+                    android:layout_width="match_parent"
+                    android:layout_height="80dp"
+                    android:scaleType="centerCrop"
+                    android:background="#F3F4F6"
+                    android:contentDescription="Ảnh sau khi sửa" />
+            </LinearLayout>
+
+        </LinearLayout>
+
+        <!-- Action Buttons -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginTop="8dp"
+            android:gravity="end">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnFail"
+                android:layout_width="wrap_content"
+                android:layout_height="40dp"
+                android:text="Không đạt"
+                android:textSize="13sp"
+                android:paddingStart="16dp"
+                android:paddingEnd="16dp"
+                android:layout_marginEnd="8dp"
+                app:cornerRadius="20dp"
+                app:strokeWidth="1dp"
+                app:strokeColor="#FF4D4F"
+                android:textColor="#FF4D4F"
+                style="@style/Widget.MaterialComponents.Button.OutlinedButton" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnPass"
+                android:layout_width="wrap_content"
+                android:layout_height="40dp"
+                android:text="Đạt"
+                android:textSize="13sp"
+                android:paddingStart="16dp"
+                android:paddingEnd="16dp"
+                app:cornerRadius="20dp"
+                android:backgroundTint="#10B981"
+                android:textColor="#FFFFFF"
+                style="@style/Widget.MaterialComponents.Button" />
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+</androidx.cardview.widget.CardView>

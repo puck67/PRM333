@@ -3,6 +3,7 @@ package com.example.prm.ui.adapter;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.Button;
 import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
@@ -17,9 +18,14 @@ public class VehicleAdapter extends RecyclerView.Adapter<VehicleAdapter.VehicleV
     
     private List<Vehicle> vehicles;
     private OnVehicleClickListener listener;
+    private OnBookServiceClickListener bookServiceListener;
     
     public interface OnVehicleClickListener {
         void onVehicleClick(Vehicle vehicle);
+    }
+    
+    public interface OnBookServiceClickListener {
+        void onBookServiceClick(Vehicle vehicle);
     }
     
     public VehicleAdapter() {
@@ -28,6 +34,10 @@ public class VehicleAdapter extends RecyclerView.Adapter<VehicleAdapter.VehicleV
     
     public void setOnVehicleClickListener(OnVehicleClickListener listener) {
         this.listener = listener;
+    }
+    
+    public void setOnBookServiceClickListener(OnBookServiceClickListener listener) {
+        this.bookServiceListener = listener;
     }
     
     public void updateVehicles(List<Vehicle> newVehicles) {
@@ -63,6 +73,7 @@ public class VehicleAdapter extends RecyclerView.Adapter<VehicleAdapter.VehicleV
         private TextView tvLicensePlate;
         private TextView tvVehicleColor;
         private TextView tvCurrentMileage;
+        private Button btnBookService;
         
         public VehicleViewHolder(@NonNull View itemView) {
             super(itemView);
@@ -70,10 +81,17 @@ public class VehicleAdapter extends RecyclerView.Adapter<VehicleAdapter.VehicleV
             tvLicensePlate = itemView.findViewById(R.id.tv_license_plate);
             tvVehicleColor = itemView.findViewById(R.id.tv_vehicle_color);
             tvCurrentMileage = itemView.findViewById(R.id.tv_current_mileage);
+            btnBookService = itemView.findViewById(R.id.btn_book_service);
             
             itemView.setOnClickListener(v -> {
                 if (listener != null && getAdapterPosition() != RecyclerView.NO_POSITION) {
                     listener.onVehicleClick(vehicles.get(getAdapterPosition()));
+                }
+            });
+            
+            btnBookService.setOnClickListener(v -> {
+                if (bookServiceListener != null && getAdapterPosition() != RecyclerView.NO_POSITION) {
+                    bookServiceListener.onBookServiceClick(vehicles.get(getAdapterPosition()));
                 }
             });
         }

@@ -264,11 +264,18 @@ public class DateTimeSelectionActivity extends AppCompatActivity implements Time
 
     private void handleSuccessResponse(AvailabilityResponse response) {
         if (response.isSuccess() && response.getData() != null) {
-            List<String> availableSlots = response.getData().getAvailableSlots();
+            List<com.example.prm.models.TimeSlot> slots = response.getData().getSlots();
             
-            if (availableSlots.isEmpty()) {
+            if (slots == null || slots.isEmpty()) {
                 showEmptyState();
             } else {
+                // Convert TimeSlot to String for old adapter
+                List<String> availableSlots = new java.util.ArrayList<>();
+                for (com.example.prm.models.TimeSlot slot : slots) {
+                    if (slot.isAvailable()) {
+                        availableSlots.add(slot.getDisplayTime());
+                    }
+                }
                 timeSlotAdapter.updateTimeSlots(availableSlots);
                 showContentState();
             }

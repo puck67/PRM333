@@ -17,6 +17,9 @@ import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.Toast;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.Toolbar;
 
@@ -25,9 +28,11 @@ import com.example.prm.R;
 import com.example.prm.models.ApiResponse;
 import com.example.prm.models.CreateVehicleRequest;
 import com.example.prm.models.Vehicle;
+import com.example.prm.models.VehicleModel;
 import com.example.prm.models.VehicleRequestWrapper;
 import com.example.prm.network.ApiClient;
 import com.example.prm.network.VehicleApiService;
+import com.example.prm.network.VehicleModelApiService;
 import com.google.android.material.textfield.TextInputEditText;
 
 import retrofit2.Call;
@@ -44,7 +49,8 @@ public class AddVehicleActivity extends AppCompatActivity {
     
     // Form Fields
     private TextInputEditText etLicensePlate; // VIN field
-    private TextInputEditText etLicensePlateNumber; // License plate field  
+    private TextInputEditText etLicensePlateNumber; // License plate field
+    private AutoCompleteTextView etVehicleModel; // Model dropdown
     private TextInputEditText etColor;
     private TextInputEditText etCurrentMileage;
     private TextInputEditText etLastServiceDate;
@@ -56,8 +62,13 @@ public class AddVehicleActivity extends AppCompatActivity {
 
     // API and Preferences
     private VehicleApiService vehicleApiService;
+    private VehicleModelApiService vehicleModelApiService;
     private SharedPreferences sharedPreferences;
     private int currentUserId;
+    
+    // Vehicle Models
+    private List<VehicleModel> vehicleModels = new ArrayList<>();
+    private int selectedModelId = 0;
 
 
     @Override
@@ -79,6 +90,7 @@ public class AddVehicleActivity extends AppCompatActivity {
         
         etLicensePlate = findViewById(R.id.et_license_plate); // VIN field
         etLicensePlateNumber = findViewById(R.id.et_license_plate_number); // License plate field
+        etVehicleModel = findViewById(R.id.et_vehicle_model); // Model dropdown
         etColor = findViewById(R.id.et_color);
         etCurrentMileage = findViewById(R.id.et_current_mileage);
         etLastServiceDate = findViewById(R.id.et_last_service_date);
@@ -99,8 +111,12 @@ public class AddVehicleActivity extends AppCompatActivity {
 
     private void initServices() {
         vehicleApiService = ApiClient.getVehicleApiService();
+        vehicleModelApiService = ApiClient.getVehicleModelApiService();
         sharedPreferences = getSharedPreferences("app_prefs", MODE_PRIVATE);
         currentUserId = sharedPreferences.getInt("user_id", 0);
+        
+        // Load vehicle models khi khởi tạo
+        loadVehicleModels();
     }
 
     private void setupDatePickers() {
@@ -139,6 +155,74 @@ public class AddVehicleActivity extends AppCompatActivity {
         });
     }
 
+    private void loadVehicleModels() {
+        Log.d(TAG, "Loading vehicle models...");
+        Call<List<VehicleModel>> call = vehicleModelApiService.getActiveModels();
+        call.enqueue(new Callback<List<VehicleModel>>() {
+            @Override
+            public void onResponse(Call<List<VehicleModel>> call, Response<List<VehicleModel>> response) {
+                Log.d(TAG, "Vehicle models response code: " + response.code());
+                if (response.isSuccessful() && response.body() != null) {
+                    vehicleModels = response.body();
+                    Log.d(TAG, "Loaded " + vehicleModels.size() + " vehicle models");
+                    
+                    // Debug: Log models
+                    for (VehicleModel model : vehicleModels) {
+                        Log.d(TAG, "Model: " + model.getModelName() + " (ID: " + model.getModelId() + ")");
+                    }
+                    
+                    // Setup dropdown adapter
+                    ArrayAdapter<VehicleModel> adapter = new ArrayAdapter<>(
+                        AddVehicleActivity.this,
+                        android.R.layout.simple_dropdown_item_1line,
+                        vehicleModels
+                    );
+                    etVehicleModel.setAdapter(adapter);
+                    
+                    // Show dropdown khi click
+                    etVehicleModel.setOnClickListener(v -> {
+                        Log.d(TAG, "Model field clicked, showing dropdown");
+                        etVehicleModel.showDropDown();
+                    });
+                    
+                    // Show dropdown khi focus
+                    etVehicleModel.setOnFocusChangeListener((v, hasFocus) -> {
+                        if (hasFocus) {
+                            Log.d(TAG, "Model field focused, showing dropdown");
+                            etVehicleModel.showDropDown();
+                        }
+                    });
+                    
+                    // Handle selection
+                    etVehicleModel.setOnItemClickListener((parent, view, position, id) -> {
+                        VehicleModel selectedModel = (VehicleModel) parent.getItemAtPosition(position);
+                        selectedModelId = selectedModel.getModelId();
+                        Log.d(TAG, "Selected model: " + selectedModel.getModelName() + " (ID: " + selectedModelId + ")");
+                    });
+                } else {
+                    Log.e(TAG, "Failed to load vehicle models: " + response.code());
+                    try {
+                        if (response.errorBody() != null) {
+                            String errorBody = response.errorBody().string();
+                            Log.e(TAG, "Error body: " + errorBody);
+                        }
+                    } catch (Exception e) {
+                        Log.e(TAG, "Error reading error body", e);
+                    }
+                    Toast.makeText(AddVehicleActivity.this, 
+                        "Không thể tải danh sách model xe", Toast.LENGTH_SHORT).show();
+                }
+            }
+
+            @Override
+            public void onFailure(Call<List<VehicleModel>> call, Throwable t) {
+                Log.e(TAG, "Error loading vehicle models", t);
+                Toast.makeText(AddVehicleActivity.this, 
+                    "Lỗi kết nối khi tải danh sách model xe", Toast.LENGTH_SHORT).show();
+            }
+        });
+    }
+
     private void saveVehicle() {
         if (!validateForm()) {
             return;
@@ -151,22 +235,33 @@ public class AddVehicleActivity extends AppCompatActivity {
             return;
         }
 
+        // Get customer ID from SharedPreferences (lưu khi login)
+        SharedPreferences prefs = getSharedPreferences("app_prefs", MODE_PRIVATE);
+        int customerId = prefs.getInt("customer_id", 0);
+
+        if (customerId == 0) {
+            Toast.makeText(this, "Không tìm thấy thông tin khách hàng. Vui lòng đăng nhập lại.", Toast.LENGTH_SHORT).show();
+            finish();
+            return;
+        }
+
         // Create vehicle request object
         String vinNumber = etLicensePlate.getText().toString().trim().toUpperCase();
         String licensePlate = etLicensePlateNumber.getText().toString().trim().toUpperCase();
         
         CreateVehicleRequest request = new CreateVehicleRequest();
-        // Debug: Log current user ID
-        Log.d(TAG, "Current User ID from SharedPreferences: " + currentUserId);
+        // Debug: Log customer ID
+        Log.d(TAG, "Customer ID from SharedPreferences: " + customerId);
         
-        // Set customerId - if 0, let backend determine from JWT token
-        if (currentUserId > 0) {
-            request.setCustomerId(currentUserId);
-        } else {
-            // If user ID is 0, set to 0 and let backend handle it
-            request.setCustomerId(0);
-            Log.w(TAG, "User ID is 0, backend will determine from JWT token");
+        // Set customerId từ SharedPreferences
+        request.setCustomerId(customerId);
+        
+        // Set modelId từ dropdown selection
+        if (selectedModelId == 0) {
+            Toast.makeText(this, "Vui lòng chọn model xe", Toast.LENGTH_SHORT).show();
+            return;
         }
+        request.setModelId(selectedModelId);
         
         request.setVin(vinNumber);
         request.setLicensePlate(licensePlate);
@@ -192,6 +287,7 @@ public class AddVehicleActivity extends AppCompatActivity {
         // Debug: Log request details
         Log.d(TAG, "Creating vehicle with data:");
         Log.d(TAG, "CustomerId: " + request.getCustomerId());
+        Log.d(TAG, "ModelId: " + request.getModelId());
         Log.d(TAG, "VIN: " + request.getVin());
         Log.d(TAG, "LicensePlate: " + request.getLicensePlate());
         Log.d(TAG, "Color: " + request.getColor());
@@ -304,6 +400,13 @@ public class AddVehicleActivity extends AppCompatActivity {
         String licensePlate = etLicensePlateNumber.getText().toString().trim();
         if (TextUtils.isEmpty(licensePlate)) {
             etLicensePlateNumber.setError("Vui lòng nhập biển số xe");
+            isValid = false;
+        }
+
+        // Model xe
+        String model = etVehicleModel.getText().toString().trim();
+        if (TextUtils.isEmpty(model) || selectedModelId == 0) {
+            etVehicleModel.setError("Vui lòng chọn model xe");
             isValid = false;
         }
 

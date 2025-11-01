@@ -24,18 +24,22 @@ public class ApiClient {
 
             // Trust all certificates for localhost development
             final TrustManager[] trustAllCerts = new TrustManager[] {
-                new X509TrustManager() {
-                    @Override
-                    public void checkClientTrusted(X509Certificate[] chain, String authType) throws CertificateException {}
+                    new X509TrustManager() {
+                        @Override
+                        public void checkClientTrusted(X509Certificate[] chain, String authType)
+                                throws CertificateException {
+                        }
 
-                    @Override
-                    public void checkServerTrusted(X509Certificate[] chain, String authType) throws CertificateException {}
+                        @Override
+                        public void checkServerTrusted(X509Certificate[] chain, String authType)
+                                throws CertificateException {
+                        }
 
-                    @Override
-                    public X509Certificate[] getAcceptedIssuers() {
-                        return new X509Certificate[]{};
+                        @Override
+                        public X509Certificate[] getAcceptedIssuers() {
+                            return new X509Certificate[] {};
+                        }
                     }
-                }
             };
 
             OkHttpClient client;
@@ -45,13 +49,19 @@ public class ApiClient {
 
                 client = new OkHttpClient.Builder()
                         .addInterceptor(interceptor)
-                        .sslSocketFactory(sslContext.getSocketFactory(), (X509TrustManager)trustAllCerts[0])
+                        .sslSocketFactory(sslContext.getSocketFactory(), (X509TrustManager) trustAllCerts[0])
                         .hostnameVerifier((hostname, session) -> true)
+                        .connectTimeout(10, java.util.concurrent.TimeUnit.SECONDS)
+                        .readTimeout(15, java.util.concurrent.TimeUnit.SECONDS)
+                        .writeTimeout(10, java.util.concurrent.TimeUnit.SECONDS)
                         .build();
             } catch (Exception e) {
                 // Fallback to default client if SSL fails
                 client = new OkHttpClient.Builder()
                         .addInterceptor(interceptor)
+                        .connectTimeout(10, java.util.concurrent.TimeUnit.SECONDS)
+                        .readTimeout(15, java.util.concurrent.TimeUnit.SECONDS)
+                        .writeTimeout(10, java.util.concurrent.TimeUnit.SECONDS)
                         .build();
             }
 
@@ -59,7 +69,7 @@ public class ApiClient {
             Gson gson = new GsonBuilder()
                     .serializeNulls()
                     .create();
-            
+
             retrofit = new Retrofit.Builder()
                     .baseUrl(BASE_URL)
                     .client(client)
@@ -87,6 +97,14 @@ public class ApiClient {
 
     public static ProfileApiService getProfileApiService() {
         return getClient().create(ProfileApiService.class);
+    }
+
+    public static VehicleModelApiService getVehicleModelApiService() {
+        return getClient().create(VehicleModelApiService.class);
+    }
+
+    public static BookingApiService getBookingApiService() {
+        return getClient().create(BookingApiService.class);
     }
 
     // Method để lấy Retrofit instance (sử dụng trong activities)

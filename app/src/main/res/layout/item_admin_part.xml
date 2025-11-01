@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView 
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginHorizontal="8dp"
+    android:layout_marginVertical="4dp"
+    app:cardCornerRadius="12dp"
+    app:cardElevation="2dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
+
+            <TextView
+                android:id="@+id/tv_part_name"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:layout_height="wrap_content"
+                android:text="Pin Lithium 72V"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                android:textColor="@color/admin_text_primary" />
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chip_stock"
+                android:layout_width="wrap_content"
+                android:layout_height="32dp"
+                android:text="Còn hàng"
+                android:textSize="11sp"
+                android:textColor="@android:color/white"
+                app:chipBackgroundColor="@color/success_color"
+                app:chipCornerRadius="8dp"
+                app:chipMinHeight="28dp"
+                app:chipStrokeWidth="0dp"
+                android:clickable="false" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginTop="8dp">
+
+            <TextView
+                android:id="@+id/tv_part_code"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:layout_height="wrap_content"
+                android:text="Mã: PIN001"
+                android:textSize="14sp"
+                android:textColor="@color/admin_text_secondary" />
+
+            <TextView
+                android:id="@+id/tv_part_category"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Pin"
+                android:textSize="14sp"
+                android:textColor="@color/admin_text_secondary" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginTop="8dp">
+
+            <TextView
+                android:id="@+id/tv_part_price"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:layout_height="wrap_content"
+                android:text="15.000.000 ₫"
+                android:textSize="15sp"
+                android:textStyle="bold"
+                android:textColor="@color/admin_primary" />
+
+            <TextView
+                android:id="@+id/tv_part_quantity"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Tồn kho: 5 cái"
+                android:textSize="14sp"
+                android:textColor="@color/admin_text_secondary" />
+        </LinearLayout>
+
+    </LinearLayout>
+</com.google.android.material.card.MaterialCardView>

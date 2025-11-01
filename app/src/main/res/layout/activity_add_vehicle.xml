@@ -79,6 +79,25 @@
 
                     </com.google.android.material.textfield.TextInputLayout>
 
+                    <!-- Model xe -->
+                    <com.google.android.material.textfield.TextInputLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="16dp"
+                        android:hint="Model xe">
+
+                        <AutoCompleteTextView
+                            android:id="@+id/et_vehicle_model"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:inputType="none"
+                            android:focusable="true"
+                            android:clickable="true"
+                            android:completionThreshold="0"
+                            tools:text="Honda PCX 160" />
+
+                    </com.google.android.material.textfield.TextInputLayout>
+
                     <!-- Color -->
                     <com.google.android.material.textfield.TextInputLayout
                         android:layout_width="match_parent"

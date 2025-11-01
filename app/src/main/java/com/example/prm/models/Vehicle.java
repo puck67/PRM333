@@ -40,6 +40,9 @@ public class Vehicle implements Serializable {
     @SerializedName("customerPhone")
     private String customerPhone;
 
+    @SerializedName("vehicleModel")
+    private VehicleModel vehicleModel;
+
     // Additional fields for UI
     private boolean isSelected = false;
 
@@ -96,6 +99,9 @@ public class Vehicle implements Serializable {
 
     public boolean isSelected() { return isSelected; }
     public void setSelected(boolean selected) { isSelected = selected; }
+
+    public VehicleModel getVehicleModel() { return vehicleModel; }
+    public void setVehicleModel(VehicleModel vehicleModel) { this.vehicleModel = vehicleModel; }
 
     // Helper methods
     public String getDisplayName() {

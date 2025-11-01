@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    
+    <group android:checkableBehavior="single">
+        <item
+            android:id="@+id/nav_dashboard"
+            android:icon="@android:drawable/ic_menu_view"
+            android:title="Dashboard" />
+    </group>
+
+    <item android:title="Quản lý người dùng">
+        <menu>
+            <group android:checkableBehavior="single">
+                <item
+                    android:id="@+id/nav_users"
+                    android:icon="@android:drawable/ic_menu_myplaces"
+                    android:title="Users" />
+                <item
+                    android:id="@+id/nav_staff"
+                    android:icon="@android:drawable/ic_menu_sort_by_size"
+                    android:title="Staff" />
+                <item
+                    android:id="@+id/nav_technicians"
+                    android:icon="@android:drawable/ic_menu_preferences"
+                    android:title="Technicians" />
+            </group>
+        </menu>
+    </item>
+
+    <item android:title="Quản lý hệ thống">
+        <menu>
+            <group android:checkableBehavior="single">
+                <item
+                    android:id="@+id/nav_centers"
+                    android:icon="@android:drawable/ic_dialog_map"
+                    android:title="Centers" />
+                <item
+                    android:id="@+id/nav_services"
+                    android:icon="@android:drawable/ic_menu_agenda"
+                    android:title="Services" />
+                <item
+                    android:id="@+id/nav_parts"
+                    android:icon="@android:drawable/ic_menu_gallery"
+                    android:title="Parts &amp; Inventory" />
+            </group>
+        </menu>
+    </item>
+
+    <item android:title="Quản lý nghiệp vụ">
+        <menu>
+            <group android:checkableBehavior="single">
+                <item
+                    android:id="@+id/nav_bookings"
+                    android:icon="@android:drawable/ic_menu_today"
+                    android:title="Bookings" />
+                <item
+                    android:id="@+id/nav_orders"
+                    android:icon="@android:drawable/ic_menu_recent_history"
+                    android:title="Orders" />
+                <item
+                    android:id="@+id/nav_promotions"
+                    android:icon="@android:drawable/ic_menu_compass"
+                    android:title="Promotions" />
+            </group>
+        </menu>
+    </item>
+
+    <item android:title="Báo cáo">
+        <menu>
+            <group android:checkableBehavior="single">
+                <item
+                    android:id="@+id/nav_reports"
+                    android:icon="@android:drawable/ic_menu_report_image"
+                    android:title="Reports" />
+                <item
+                    android:id="@+id/nav_feedbacks"
+                    android:icon="@android:drawable/ic_menu_send"
+                    android:title="Feedbacks" />
+            </group>
+        </menu>
+    </item>
+
+    <item android:title="">
+        <menu>
+            <item
+                android:id="@+id/nav_logout"
+                android:icon="@android:drawable/ic_lock_power_off"
+                android:title="Đăng xuất" />
+        </menu>
+    </item>
+
+</menu>

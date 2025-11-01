@@ -60,8 +60,25 @@ public class RegisterActivity extends AppCompatActivity {
     }
     
     private void validatePasswordRules(String password) {
-        // Update validation UI based on password rules
-        // This is a simplified version - you can enhance this with proper UI updates
+        // Check each rule
+        boolean hasMinLength = password.length() >= 8;
+        boolean hasUpperCase = password.matches(".*[A-Z].*");
+        boolean hasLowerCase = password.matches(".*[a-z].*");
+        boolean hasDigit = password.matches(".*\\d.*");
+        boolean hasSpecialChar = password.matches(".*[@#$%^&*()_+=\\[\\]{};':,.<>?!/-].*");
+        
+        // Build validation text with colored checkmarks/crosses
+        StringBuilder rulesText = new StringBuilder();
+        rulesText.append(hasMinLength ? "✓ " : "✗ ").append("Chứa ít nhất 8 ký tự\n");
+        rulesText.append((hasUpperCase && hasLowerCase) ? "✓ " : "✗ ").append("Chứa cả chữ thường(a-z) và chữ hoa (A-Z)\n");
+        rulesText.append(hasDigit ? "✓ " : "✗ ").append("Chứa ít nhất một số(0-9)\n");
+        rulesText.append(hasSpecialChar ? "✓ " : "✗ ").append("Chứa ít nhất một ký tự (@#$%...)");
+        
+        binding.passwordRules.setText(rulesText.toString());
+        
+        // Change color based on validation status
+        boolean allValid = hasMinLength && hasUpperCase && hasLowerCase && hasDigit && hasSpecialChar;
+        binding.passwordRules.setTextColor(allValid ? 0xFF4CAF50 : 0xFFE53E3E); // Green if valid, red if not
     }
     
     private void togglePasswordVisibility() {
@@ -190,12 +207,12 @@ public class RegisterActivity extends AppCompatActivity {
     }
     
     private boolean isPasswordValid(String password) {
-        // Check password rules
+        // Check password rules - expanded special characters
         boolean hasMinLength = password.length() >= 8;
         boolean hasUpperCase = password.matches(".*[A-Z].*");
         boolean hasLowerCase = password.matches(".*[a-z].*");
         boolean hasDigit = password.matches(".*\\d.*");
-        boolean hasSpecialChar = password.matches(".*[@#*.,!].*");
+        boolean hasSpecialChar = password.matches(".*[@#$%^&*()_+=\\[\\]{};':,.<>?!/-].*");
         
         return hasMinLength && hasUpperCase && hasLowerCase && hasDigit && hasSpecialChar;
     }

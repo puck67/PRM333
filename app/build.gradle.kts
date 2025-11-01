@@ -54,6 +54,22 @@ dependencies {
     // SharedPreferences
     implementation("androidx.preference:preference:1.2.1")
     
+    // SwipeRefreshLayout
+    implementation("androidx.swiperefreshlayout:swiperefreshlayout:1.1.0")
+    
+    // ZXing for QR code generation
+    implementation("com.google.zxing:core:3.5.2")
+    
+    // Konfetti for confetti animation
+    implementation("nl.dionsegijn:konfetti-xml:2.0.4")
+    
+    // Navigation Component
+    implementation("androidx.navigation:navigation-fragment:2.7.7")
+    implementation("androidx.navigation:navigation-ui:2.7.7")
+    
+    // Charts for admin dashboard
+    implementation("com.github.PhilJay:MPAndroidChart:v3.1.0")
+    
     testImplementation(libs.junit)
     androidTestImplementation(libs.ext.junit)
     androidTestImplementation(libs.espresso.core)

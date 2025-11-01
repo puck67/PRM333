@@ -1,0 +1,93 @@
+package com.example.prm.ui.admin.centers;
+
+import android.content.SharedPreferences;
+import android.os.Bundle;
+import android.view.LayoutInflater;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.ProgressBar;
+import android.widget.TextView;
+import android.widget.Toast;
+
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+import androidx.fragment.app.Fragment;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
+import androidx.swiperefreshlayout.widget.SwipeRefreshLayout;
+
+import com.example.prm.R;
+import com.example.prm.models.admin.*;
+import com.example.prm.network.AdminApiService;
+import com.example.prm.network.RetrofitClient;
+
+import java.util.ArrayList;
+import java.util.List;
+
+import retrofit2.Call;
+import retrofit2.Callback;
+import retrofit2.Response;
+
+public class CentersFragment extends Fragment {
+
+    private RecyclerView rvCenters;
+    private CenterAdapter adapter;
+    private SwipeRefreshLayout swipeRefresh;
+    private ProgressBar progressBar;
+    private TextView tvEmpty;
+    private AdminApiService adminApiService;
+
+    @Nullable
+    @Override
+    public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
+        View view = inflater.inflate(R.layout.fragment_admin_centers, container, false);
+
+        rvCenters = view.findViewById(R.id.rv_centers);
+        swipeRefresh = view.findViewById(R.id.swipe_refresh);
+        progressBar = view.findViewById(R.id.progress_bar);
+        tvEmpty = view.findViewById(R.id.tv_empty);
+
+        rvCenters.setLayoutManager(new LinearLayoutManager(getContext()));
+        adapter = new CenterAdapter(new ArrayList<>());
+        rvCenters.setAdapter(adapter);
+
+        SharedPreferences prefs = requireActivity().getSharedPreferences("AppPrefs", requireContext().MODE_PRIVATE);
+        String token = prefs.getString("token", "");
+        adminApiService = RetrofitClient.getClient(token).create(AdminApiService.class);
+
+        swipeRefresh.setOnRefreshListener(this::loadCenters);
+        loadCenters();
+        return view;
+    }
+
+    private void loadCenters() {
+        showLoading(true);
+        
+        Call<CenterListResponse> call = adminApiService.getCenters(1, 50, null, null);
+        
+        call.enqueue(new Callback<CenterListResponse>() {
+            @Override
+            public void onResponse(@NonNull Call<CenterListResponse> call, @NonNull Response<CenterListResponse> response) {
+                showLoading(false);
+                swipeRefresh.setRefreshing(false);
+                
+                if (response.isSuccessful() && response.body() != null && response.body().getData() != null) {
+                    List<CenterDetail> centers = response.body().getData().getCenters();
+                    adapter.updateCenters(centers);
+                    tvEmpty.setVisibility(centers.isEmpty() ? View.VISIBLE : View.GONE);
+                }
+            }
+
+            @Override
+            public void onFailure(@NonNull Call<CenterListResponse> call, @NonNull Throwable t) {
+                showLoading(false);
+                swipeRefresh.setRefreshing(false);
+                Toast.makeText(getContext(), "Lỗi: " + t.getMessage(), Toast.LENGTH_SHORT).show();
+            }
+        });
+    }
+
+    private void showLoading(boolean show) {
+        progressBar.setVisibility(show ? View.VISIBLE : View.GONE);
+    }
+}

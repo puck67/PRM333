@@ -36,11 +36,11 @@ public class AvailabilityResponse {
         @SerializedName("centerId")
         private int centerId;
 
-        @SerializedName("availableSlots")
-        private List<String> availableSlots;
+        @SerializedName("centerName")
+        private String centerName;
 
-        @SerializedName("totalSlots")
-        private int totalSlots;
+        @SerializedName("timeSlots")
+        private List<TimeSlot> slots;
 
         // Getters and Setters
         public String getDate() { return date; }
@@ -49,10 +49,10 @@ public class AvailabilityResponse {
         public int getCenterId() { return centerId; }
         public void setCenterId(int centerId) { this.centerId = centerId; }
 
-        public List<String> getAvailableSlots() { return availableSlots; }
-        public void setAvailableSlots(List<String> availableSlots) { this.availableSlots = availableSlots; }
+        public String getCenterName() { return centerName; }
+        public void setCenterName(String centerName) { this.centerName = centerName; }
 
-        public int getTotalSlots() { return totalSlots; }
-        public void setTotalSlots(int totalSlots) { this.totalSlots = totalSlots; }
+        public List<TimeSlot> getSlots() { return slots; }
+        public void setSlots(List<TimeSlot> slots) { this.slots = slots; }
     }
 }

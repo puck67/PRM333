@@ -20,6 +20,14 @@ public interface CenterApiService {
         @Query("city") String city
     );
 
+    @GET("center/active")
+    Call<CenterListResponse> getActiveCenters(
+        @Query("pageNumber") int pageNumber,
+        @Query("pageSize") int pageSize,
+        @Query("searchTerm") String searchTerm,
+        @Query("city") String city
+    );
+
     @GET("center/{id}")
     Call<ApiResponse<Center>> getCenterById(
         @Path("id") int centerId

@@ -69,7 +69,7 @@ public class TimeSlotAdapter extends RecyclerView.Adapter<TimeSlotAdapter.TimeSl
 
         public TimeSlotViewHolder(@NonNull View itemView) {
             super(itemView);
-            tvTimeSlot = itemView.findViewById(R.id.tv_time_slot);
+            tvTimeSlot = itemView.findViewById(R.id.tv_time);
             
             itemView.setOnClickListener(v -> {
                 int position = getAdapterPosition();

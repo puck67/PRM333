@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/tech_nav_home"
+        android:icon="@drawable/ic_clipboard_check"
+        android:title="Công việc" />
+
+    <item
+        android:id="@+id/tech_nav_parts"
+        android:icon="@drawable/ic_tools"
+        android:title="Phụ tùng" />
+
+    <item
+        android:id="@+id/tech_nav_more"
+        android:icon="@drawable/ic_account_circle"
+        android:title="Tài khoản" />
+</menu>

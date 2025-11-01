@@ -3,25 +3,20 @@
     <item
         android:id="@+id/nav_home"
         android:icon="@drawable/ic_home"
-        android:title="TRANG CHỦ" />
+        android:title="" />
 
     <item
         android:id="@+id/nav_vehicle"
-        android:icon="@drawable/ic_vehicle"
-        android:title="Xe của tôi" />
+        android:icon="@drawable/ic_list"
+        android:title="" />
 
     <item
         android:id="@+id/nav_service"
-        android:icon="@drawable/ic_service"
-        android:title="Sản phẩm" />
+        android:icon="@drawable/ic_heart_outline"
+        android:title="" />
 
     <item
-        android:id="@+id/nav_location"
-        android:icon="@drawable/ic_location"
-        android:title="Đại lý" />
-
-    <item
-        android:id="@+id/nav_message"
-        android:icon="@drawable/ic_message"
-        android:title="Tin nhắn" />
+        android:id="@+id/nav_more"
+        android:icon="@drawable/ic_more"
+        android:title="" />
 </menu>

@@ -1,3 +1,22 @@
 <resources>
     <string name="app_name">prm</string>
+    
+    <!-- Navigation Drawer -->
+    <string name="navigation_drawer_open">Open navigation drawer</string>
+    <string name="navigation_drawer_close">Close navigation drawer</string>
+    
+    <!-- Admin Menu -->
+    <string name="menu_dashboard">Dashboard</string>
+    <string name="menu_users">Users</string>
+    <string name="menu_staff">Staff</string>
+    <string name="menu_technicians">Technicians</string>
+    <string name="menu_centers">Centers</string>
+    <string name="menu_services">Services</string>
+    <string name="menu_parts">Parts &amp; Inventory</string>
+    <string name="menu_bookings">Bookings</string>
+    <string name="menu_orders">Orders</string>
+    <string name="menu_promotions">Promotions</string>
+    <string name="menu_reports">Reports</string>
+    <string name="menu_feedbacks">Feedbacks</string>
+    <string name="menu_logout">Đăng xuất</string>
 </resources>

@@ -51,6 +51,7 @@ public class ProfileActivity extends AppCompatActivity {
 
     // Action Buttons
     private Button btnEditProfile;
+    private Button btnBookingHistory;
     private Button btnChangePassword;
     private Button btnLogout;
 
@@ -92,6 +93,7 @@ public class ProfileActivity extends AppCompatActivity {
 
         // Action Buttons
         btnEditProfile = findViewById(R.id.btn_edit_profile);
+        btnBookingHistory = findViewById(R.id.btn_booking_history);
         btnChangePassword = findViewById(R.id.btn_change_password);
         btnLogout = findViewById(R.id.btn_logout);
     }
@@ -119,6 +121,12 @@ public class ProfileActivity extends AppCompatActivity {
             if (currentUser != null) {
                 intent.putExtra("user", currentUser);
             }
+            startActivity(intent);
+        });
+
+        btnBookingHistory.setOnClickListener(v -> {
+            // Navigate to BookingHistoryActivity
+            Intent intent = new Intent(this, com.example.prm.ui.booking.BookingHistoryActivity.class);
             startActivity(intent);
         });
 

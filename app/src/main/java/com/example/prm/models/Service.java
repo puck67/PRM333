@@ -21,6 +21,12 @@ public class Service implements Serializable {
 
     @SerializedName("createdAt")
     private String createdAt;
+    
+    @SerializedName("duration")
+    private Integer duration;
+    
+    @SerializedName("serviceTasks")
+    private String serviceTasks;
 
     // Additional fields for UI only (not from API)
     private int estimatedDuration = 60; // default 60 minutes
@@ -66,6 +72,12 @@ public class Service implements Serializable {
 
     public String getCreatedAt() { return createdAt; }
     public void setCreatedAt(String createdAt) { this.createdAt = createdAt; }
+    
+    public Integer getDuration() { return duration != null ? duration : estimatedDuration; }
+    public void setDuration(Integer duration) { this.duration = duration; }
+    
+    public String getServiceTasks() { return serviceTasks; }
+    public void setServiceTasks(String serviceTasks) { this.serviceTasks = serviceTasks; }
 
     // Legacy price method
     public double getPrice() { return basePrice; }

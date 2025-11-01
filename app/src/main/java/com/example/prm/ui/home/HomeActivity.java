@@ -12,7 +12,6 @@ import com.example.prm.databinding.ActivityHomeBinding;
 import com.example.prm.models.VehicleListResponse;
 import com.example.prm.network.ApiClient;
 import com.example.prm.network.VehicleApiService;
-import com.google.android.material.bottomnavigation.BottomNavigationView;
 import retrofit2.Call;
 import retrofit2.Callback;
 import retrofit2.Response;
@@ -32,8 +31,6 @@ public class HomeActivity extends AppCompatActivity {
             getSupportActionBar().hide();
         }
         
-        setupBottomNavigation();
-        
         // Load default fragment (Home)
         if (savedInstanceState == null) {
             loadFragment(new HomeFragment());
@@ -42,41 +39,12 @@ public class HomeActivity extends AppCompatActivity {
         // If need refresh vehicles after add
         Intent intent = getIntent();
         if (intent != null && intent.getBooleanExtra("refresh_vehicles", false)) {
-            // Switch to Home tab
-            if (binding != null && binding.bottomNavigation != null) {
-                binding.bottomNavigation.setSelectedItemId(R.id.nav_home);
-            }
             // Notify HomeFragment to refresh via broadcast event
             Intent refresh = new Intent("com.example.prm.REFRESH_VEHICLES");
             sendBroadcast(refresh);
             // Optional: also call background fetch (for any global caches)
             loadVehiclesForCustomer();
         }
-    }
-    
-    private void setupBottomNavigation() {
-        binding.bottomNavigation.setOnItemSelectedListener(item -> {
-            Fragment selectedFragment = null;
-            
-            int itemId = item.getItemId();
-            if (itemId == R.id.nav_home) {
-                selectedFragment = new HomeFragment();
-            } else if (itemId == R.id.nav_vehicle) {
-                selectedFragment = new VehicleFragment();
-            } else if (itemId == R.id.nav_service) {
-                selectedFragment = new ServiceFragment();
-            } else if (itemId == R.id.nav_location) {
-                selectedFragment = new LocationFragment();
-            } else if (itemId == R.id.nav_message) {
-                selectedFragment = new MessageFragment();
-            }
-            
-            if (selectedFragment != null) {
-                loadFragment(selectedFragment);
-                return true;
-            }
-            return false;
-        });
     }
     
     private void loadFragment(Fragment fragment) {

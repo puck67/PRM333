@@ -31,6 +31,8 @@ public class LoginResponse {
 
     public static class User {
         private int id;
+        private Integer customerId; // CustomerID cho CUSTOMER role
+        private Integer technicianId; // TechnicianID cho TECHNICIAN role
         private String fullName;
         private String email;
         private String role;
@@ -39,6 +41,12 @@ public class LoginResponse {
         // Getters and Setters
         public int getId() { return id; }
         public void setId(int id) { this.id = id; }
+        
+        public Integer getCustomerId() { return customerId; }
+        public void setCustomerId(Integer customerId) { this.customerId = customerId; }
+
+        public Integer getTechnicianId() { return technicianId; }
+        public void setTechnicianId(Integer technicianId) { this.technicianId = technicianId; }
 
         public String getFullName() { return fullName; }
         public void setFullName(String fullName) { this.fullName = fullName; }

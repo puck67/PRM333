@@ -32,85 +32,100 @@
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="vertical">
+                android:orientation="vertical"
+                android:padding="16dp">
 
-                <!-- Avatar Section -->
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:background="@android:color/white"
-                    android:elevation="2dp"
-                    android:orientation="vertical"
-                    android:padding="24dp"
-                    android:gravity="center">
-
+                    <!-- Avatar Section -->
                     <androidx.cardview.widget.CardView
-                        android:layout_width="120dp"
-                        android:layout_height="120dp"
-                        app:cardCornerRadius="60dp"
-                        app:cardElevation="4dp">
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        app:cardCornerRadius="16dp"
+                        app:cardElevation="4dp"
+                        android:layout_marginBottom="16dp">
 
-                        <ImageView
-                            android:id="@+id/iv_avatar"
+                        <LinearLayout
                             android:layout_width="match_parent"
-                            android:layout_height="match_parent"
-                            android:scaleType="centerCrop"
-                            android:src="@drawable/ic_account"
-                            tools:src="@drawable/ic_account" />
+                            android:layout_height="wrap_content"
+                            android:background="@android:color/white"
+                            android:orientation="vertical"
+                            android:padding="32dp"
+                            android:gravity="center">
+
+                            <androidx.cardview.widget.CardView
+                                android:layout_width="120dp"
+                                android:layout_height="120dp"
+                                app:cardCornerRadius="60dp"
+                                app:cardElevation="4dp">
+
+                                <ImageView
+                                    android:id="@+id/iv_avatar"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="match_parent"
+                                    android:scaleType="centerCrop"
+                                    android:src="@drawable/ic_account"
+                                    tools:src="@drawable/ic_account" />
+
+                            </androidx.cardview.widget.CardView>
+
+                            <TextView
+                                android:id="@+id/tv_full_name"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="16dp"
+                                android:textSize="22sp"
+                                android:textStyle="bold"
+                                android:textColor="#212121"
+                                tools:text="Nguyễn Trần Thanh Long" />
+
+                            <TextView
+                                android:id="@+id/tv_user_id"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="4dp"
+                                android:textSize="14sp"
+                                android:textColor="#757575"
+                                tools:text="ID: 12933040" />
+
+                            <TextView
+                                android:id="@+id/tv_role"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="8dp"
+                                android:background="@drawable/bg_role_badge"
+                                android:paddingHorizontal="12dp"
+                                android:paddingVertical="4dp"
+                                android:textSize="12sp"
+                                android:textColor="@color/primary_color"
+                                android:textStyle="bold"
+                                tools:text="Khách hàng" />
+
+                        </LinearLayout>
 
                     </androidx.cardview.widget.CardView>
 
-                    <TextView
-                        android:id="@+id/tv_full_name"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="16dp"
-                        android:textSize="20sp"
-                        android:textStyle="bold"
-                        android:textColor="@android:color/black"
-                        tools:text="Nguyễn Trần Thanh Long" />
+                    <!-- Profile Info -->
+                    <androidx.cardview.widget.CardView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    app:cardCornerRadius="16dp"
+                    app:cardElevation="4dp"
+                    android:layout_marginBottom="16dp">
 
-                    <TextView
-                        android:id="@+id/tv_user_id"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="4dp"
-                        android:textSize="14sp"
-                        android:textColor="@android:color/darker_gray"
-                        tools:text="ID: 12933040" />
-
-                    <TextView
-                        android:id="@+id/tv_role"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="8dp"
-                        android:background="@drawable/bg_role_badge"
-                        android:paddingHorizontal="12dp"
-                        android:paddingVertical="4dp"
-                        android:textSize="12sp"
-                        android:textColor="@color/primary_color"
-                        android:textStyle="bold"
-                        tools:text="Khách hàng" />
-
-                </LinearLayout>
-
-                <!-- Profile Info -->
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:background="@android:color/white"
-                    android:layout_marginTop="8dp"
                     android:orientation="vertical"
-                    android:padding="16dp">
+                    android:padding="20dp">
 
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="Thông tin cá nhân"
-                        android:textSize="16sp"
+                        android:textSize="18sp"
                         android:textStyle="bold"
-                        android:textColor="@android:color/black"
-                        android:layout_marginBottom="16dp" />
+                        android:textColor="#212121"
+                        android:layout_marginBottom="20dp" />
 
                     <!-- Email -->
                     <LinearLayout
@@ -138,14 +153,15 @@
                                 android:layout_height="wrap_content"
                                 android:text="Email"
                                 android:textSize="12sp"
-                                android:textColor="@android:color/darker_gray" />
+                                android:textColor="#757575" />
 
                             <TextView
                                 android:id="@+id/tv_email"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:textSize="14sp"
-                                android:textColor="@android:color/black"
+                                android:textSize="15sp"
+                                android:textColor="#212121"
+                                android:layout_marginTop="4dp"
                                 tools:text="phucnguyen5640@gmail.com" />
 
                         </LinearLayout>
@@ -178,14 +194,15 @@
                                 android:layout_height="wrap_content"
                                 android:text="Số điện thoại"
                                 android:textSize="12sp"
-                                android:textColor="@android:color/darker_gray" />
+                                android:textColor="#757575" />
 
                             <TextView
                                 android:id="@+id/tv_phone"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:textSize="14sp"
-                                android:textColor="@android:color/black"
+                                android:textSize="15sp"
+                                android:textColor="#212121"
+                                android:layout_marginTop="4dp"
                                 tools:text="0123456789" />
 
                         </LinearLayout>
@@ -218,14 +235,15 @@
                                 android:layout_height="wrap_content"
                                 android:text="Ngày sinh"
                                 android:textSize="12sp"
-                                android:textColor="@android:color/darker_gray" />
+                                android:textColor="#757575" />
 
                             <TextView
                                 android:id="@+id/tv_date_of_birth"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:textSize="14sp"
-                                android:textColor="@android:color/black"
+                                android:textSize="15sp"
+                                android:textColor="#212121"
+                                android:layout_marginTop="4dp"
                                 tools:text="01/01/1990" />
 
                         </LinearLayout>
@@ -258,14 +276,15 @@
                                 android:layout_height="wrap_content"
                                 android:text="Giới tính"
                                 android:textSize="12sp"
-                                android:textColor="@android:color/darker_gray" />
+                                android:textColor="#757575" />
 
                             <TextView
                                 android:id="@+id/tv_gender"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:textSize="14sp"
-                                android:textColor="@android:color/black"
+                                android:textSize="15sp"
+                                android:textColor="#212121"
+                                android:layout_marginTop="4dp"
                                 tools:text="Nam" />
 
                         </LinearLayout>
@@ -298,14 +317,15 @@
                                 android:layout_height="wrap_content"
                                 android:text="Địa chỉ"
                                 android:textSize="12sp"
-                                android:textColor="@android:color/darker_gray" />
+                                android:textColor="#757575" />
 
                             <TextView
                                 android:id="@+id/tv_address"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:textSize="14sp"
-                                android:textColor="@android:color/black"
+                                android:textSize="15sp"
+                                android:textColor="#212121"
+                                android:layout_marginTop="4dp"
                                 tools:text="123 Đường ABC, TP.HCM" />
 
                         </LinearLayout>
@@ -314,43 +334,77 @@
 
                 </LinearLayout>
 
+                </androidx.cardview.widget.CardView>
+
                 <!-- Action Buttons -->
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:background="@android:color/white"
-                    android:layout_marginTop="8dp"
-                    android:orientation="vertical"
-                    android:padding="16dp">
+                    android:orientation="vertical">
 
-                    <Button
+                    <com.google.android.material.button.MaterialButton
                         android:id="@+id/btn_edit_profile"
                         android:layout_width="match_parent"
-                        android:layout_height="48dp"
-                        android:text="Chỉnh sửa thông tin"
-                        android:background="@drawable/bg_button_primary"
+                        android:layout_height="56dp"
+                        android:text="CHỈNH SỬA THÔNG TIN"
                         android:textColor="@android:color/white"
-                        android:textSize="16sp"
+                        android:textSize="15sp"
+                        android:textStyle="bold"
+                        app:cornerRadius="12dp"
+                        app:backgroundTint="@color/primary_color"
+                        app:icon="@drawable/ic_edit"
+                        app:iconTint="@android:color/white"
+                        app:iconGravity="textStart"
                         android:layout_marginBottom="12dp" />
 
-                    <Button
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btn_booking_history"
+                        android:layout_width="match_parent"
+                        android:layout_height="56dp"
+                        android:text="LỊCH ĐÃ ĐẶT"
+                        android:textColor="@color/primary_color"
+                        android:textSize="15sp"
+                        android:textStyle="bold"
+                        app:cornerRadius="12dp"
+                        app:backgroundTint="@android:color/white"
+                        app:strokeColor="@color/primary_color"
+                        app:strokeWidth="2dp"
+                        app:icon="@drawable/ic_calendar"
+                        app:iconTint="@color/primary_color"
+                        app:iconGravity="textStart"
+                        android:layout_marginBottom="12dp" />
+
+                    <com.google.android.material.button.MaterialButton
                         android:id="@+id/btn_change_password"
                         android:layout_width="match_parent"
-                        android:layout_height="48dp"
+                        android:layout_height="56dp"
                         android:text="Đổi mật khẩu"
-                        android:background="@drawable/bg_button_secondary"
                         android:textColor="@color/primary_color"
-                        android:textSize="14sp"
-                        android:layout_marginBottom="12dp" />
+                        android:textSize="15sp"
+                        android:textStyle="bold"
+                        app:cornerRadius="12dp"
+                        app:backgroundTint="@android:color/white"
+                        app:strokeColor="@color/primary_color"
+                        app:strokeWidth="2dp"
+                        app:icon="@drawable/ic_lock"
+                        app:iconTint="@color/primary_color"
+                        app:iconGravity="textStart"
+                        android:layout_marginBottom="16dp" />
 
-                    <Button
+                    <!-- Logout Button -->
+                    <com.google.android.material.button.MaterialButton
                         android:id="@+id/btn_logout"
                         android:layout_width="match_parent"
-                        android:layout_height="48dp"
+                        android:layout_height="56dp"
                         android:text="Đăng xuất"
-                        android:background="@drawable/bg_button_danger"
                         android:textColor="@android:color/white"
-                        android:textSize="14sp" />
+                        android:textSize="15sp"
+                        android:textStyle="bold"
+                        app:cornerRadius="12dp"
+                        app:backgroundTint="#EF5350"
+                        app:icon="@drawable/ic_logout"
+                        app:iconTint="@android:color/white"
+                        app:iconGravity="textStart" />
 
                 </LinearLayout>
 
@@ -359,7 +413,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="16dp" />
 
-            </LinearLayout>
+        </LinearLayout>
 
         </ScrollView>
 

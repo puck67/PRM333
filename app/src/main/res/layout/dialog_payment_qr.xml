@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="24dp">
+
+    <!-- Title -->
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Thanh toán qua PayOS"
+        android:textSize="20sp"
+        android:textStyle="bold"
+        android:textColor="#0B0F1A"
+        android:gravity="center"
+        android:paddingBottom="16dp" />
+
+    <!-- Amount -->
+    <TextView
+        android:id="@+id/tvQrAmount"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Số tiền: 0 VNĐ"
+        android:textSize="16sp"
+        android:textColor="#374151"
+        android:gravity="center"
+        android:paddingBottom="16dp" />
+
+    <!-- QR Code Image -->
+    <ImageView
+        android:id="@+id/ivQrCode"
+        android:layout_width="280dp"
+        android:layout_height="280dp"
+        android:layout_gravity="center"
+        android:scaleType="fitCenter"
+        android:background="#FFFFFF"
+        android:padding="8dp"
+        android:contentDescription="QR Code thanh toán" />
+
+    <!-- Link -->
+    <TextView
+        android:id="@+id/tvQrLink"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Link: https://..."
+        android:textSize="12sp"
+        android:textColor="#6B7280"
+        android:gravity="center"
+        android:paddingTop="16dp"
+        android:paddingBottom="8dp"
+        android:maxLines="2"
+        android:ellipsize="middle" />
+
+    <!-- Payment Status -->
+    <TextView
+        android:id="@+id/tvPaymentStatus"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Chờ thanh toán..."
+        android:textSize="14sp"
+        android:textStyle="bold"
+        android:textColor="@android:color/holo_orange_dark"
+        android:gravity="center"
+        android:paddingTop="12dp"
+        android:paddingBottom="12dp" />
+
+    <!-- Buttons -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center"
+        android:paddingTop="16dp">
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnOpenLink"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Mở link"
+            android:textColor="#FFFFFF"
+            android:backgroundTint="#10B981"
+            app:cornerRadius="8dp"
+            android:layout_marginEnd="8dp" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnCopyLink"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Copy link"
+            style="@style/Widget.Material3.Button.OutlinedButton"
+            app:cornerRadius="8dp"
+            android:layout_marginStart="8dp" />
+
+    </LinearLayout>
+
+    <!-- Close Button -->
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnCloseQr"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Đóng"
+        style="@style/Widget.Material3.Button.TextButton"
+        android:layout_marginTop="8dp" />
+
+</LinearLayout>

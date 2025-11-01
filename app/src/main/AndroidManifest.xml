@@ -4,8 +4,13 @@
 
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" 
+        android:maxSdkVersion="32" />
 
     <application
+        android:name=".PrmApplication"
         android:allowBackup="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:fullBackupContent="@xml/backup_rules"
@@ -15,7 +20,9 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.Prm"
         android:networkSecurityConfig="@xml/network_security_config"
-        android:usesCleartextTraffic="true">
+        android:usesCleartextTraffic="true"
+        android:largeHeap="true"
+        android:hardwareAccelerated="true">
 
         <activity
             android:name=".MainActivity"
@@ -85,7 +92,12 @@
         <activity
             android:name=".ui.profile.ProfileActivity"
             android:exported="false"
-            android:theme="@style/Theme.AppCompat.Light.NoActionBar"
+            android:parentActivityName=".ui.home.HomeActivity" />
+
+        <activity
+            android:name=".ui.profile.ProfileModernActivity"
+            android:exported="false"
+            android:theme="@style/Theme.MaterialComponents.Light.NoActionBar"
             android:parentActivityName=".ui.home.HomeActivity" />
 
         <activity
@@ -93,6 +105,18 @@
             android:exported="false"
             android:theme="@style/Theme.AppCompat.Light.NoActionBar"
             android:parentActivityName=".ui.booking.VehicleSelectionActivity" />
+
+        <activity
+            android:name=".ui.vehicle.VehicleDetailActivity"
+            android:exported="false"
+            android:theme="@style/Theme.AppCompat.Light.NoActionBar"
+            android:parentActivityName=".ui.home.HomeActivity" />
+
+        <activity
+            android:name=".ui.vehicle.EditVehicleActivity"
+            android:exported="false"
+            android:theme="@style/Theme.AppCompat.Light.NoActionBar"
+            android:parentActivityName=".ui.vehicle.VehicleDetailActivity" />
 
         <activity
             android:name=".ui.profile.EditProfileActivity"
@@ -105,6 +129,78 @@
             android:exported="false"
             android:theme="@style/Theme.AppCompat.Light.NoActionBar"
             android:parentActivityName=".ui.profile.ProfileActivity" />
+
+        <activity
+            android:name=".ui.booking.BookingStepperActivity"
+            android:exported="false"
+            android:theme="@style/Theme.AppCompat.Light.NoActionBar"
+            android:parentActivityName=".ui.home.HomeActivity" />
+
+        <activity
+            android:name=".ui.booking.BookingSuccessActivity"
+            android:exported="false"
+            android:theme="@style/Theme.AppCompat.Light.NoActionBar"
+            android:parentActivityName=".ui.home.HomeActivity" />
+
+        <activity
+            android:name=".ui.booking.BookingHistoryActivity"
+            android:exported="false"
+            android:theme="@style/Theme.AppCompat.Light.NoActionBar"
+            android:parentActivityName=".ui.profile.ProfileActivity" />
+
+        <activity
+            android:name=".ui.technician.TechnicianMainActivity"
+            android:exported="false"
+            android:theme="@style/Theme.MaterialComponents.Light.NoActionBar" />
+
+        <!-- Admin Activity -->
+        <activity
+            android:name=".ui.admin.AdminMainActivity"
+            android:exported="false"
+            android:theme="@style/Theme.Prm" />
+
+        <activity
+            android:name=".ui.admin.users.UserDetailActivity"
+            android:exported="false"
+            android:theme="@style/Theme.Prm" />
+
+        <activity
+            android:name=".ui.admin.staff.StaffDetailActivity"
+            android:exported="false"
+            android:theme="@style/Theme.Prm" />
+
+        <activity
+            android:name=".ui.admin.services.ServiceDetailActivity"
+            android:exported="false"
+            android:theme="@style/Theme.Prm" />
+
+        <activity
+            android:name=".ui.technician.TechnicianBookingDetailActivity"
+            android:exported="false"
+            android:theme="@style/Theme.MaterialComponents.Light.NoActionBar"
+            android:parentActivityName=".ui.technician.TechnicianMainActivity" />
+
+        <activity
+            android:name=".ui.technician.TechnicianPartsActivity"
+            android:exported="false"
+            android:theme="@style/Theme.MaterialComponents.Light.NoActionBar"
+            android:parentActivityName=".ui.technician.TechnicianMainActivity" />
+
+        <activity
+            android:name=".ui.technician.PartDetailActivity"
+            android:exported="false"
+            android:theme="@style/Theme.MaterialComponents.Light.NoActionBar"
+            android:parentActivityName=".ui.technician.TechnicianPartsActivity" />
+
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.fileprovider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_paths" />
+        </provider>
 
     </application>
 

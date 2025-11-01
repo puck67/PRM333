@@ -6,6 +6,9 @@ public class CreateVehicleRequest {
     @SerializedName("customerId")
     private int customerId;
 
+    @SerializedName("modelId")
+    private int modelId;
+
     @SerializedName("vin")
     private String vin;
 
@@ -24,8 +27,9 @@ public class CreateVehicleRequest {
     // Constructors
     public CreateVehicleRequest() {}
 
-    public CreateVehicleRequest(int customerId, String vin, String licensePlate, String color, int currentMileage, String lastServiceDate) {
+    public CreateVehicleRequest(int customerId, int modelId, String vin, String licensePlate, String color, int currentMileage, String lastServiceDate) {
         this.customerId = customerId;
+        this.modelId = modelId;
         this.vin = vin;
         this.licensePlate = licensePlate;
         this.color = color;
@@ -36,6 +40,9 @@ public class CreateVehicleRequest {
     // Getters and Setters
     public int getCustomerId() { return customerId; }
     public void setCustomerId(int customerId) { this.customerId = customerId; }
+
+    public int getModelId() { return modelId; }
+    public void setModelId(int modelId) { this.modelId = modelId; }
 
     public String getVin() { return vin; }
     public void setVin(String vin) { this.vin = vin; }
